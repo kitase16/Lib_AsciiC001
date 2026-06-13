@@ -30,9 +30,12 @@ template<class R, class T>
 std::vector<R> Sep(const T& arg ,auto F)
 {	
 	std::vector<R> V;
+	R X = R();
 	for (auto& o: arg) {
+		X += o;
 		if (!F(o)) {
-			V.push_back(o);
+			V.push_back(X);
+			X = R();
 		}
 	}
 		
